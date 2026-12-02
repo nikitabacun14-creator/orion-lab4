@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР №4 — где сейчас МКС</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="wrap header__inner">
+        <p class="header__logo">Астро&nbsp;клуб «Орион»</p>
+        <p class="header__note">данные с api.wheretheiss.at</p>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <section class="intro">
+        <h1>Международная космическая станция</h1>
+        <p class="intro__text">
+            Страница получает текущие координаты МКС с открытого API через
+            <code>fetch</code> и обновляет их автоматически каждые 15 секунд.
+            Заодно считается расстояние от Омска до станции.
+        </p>
+    </section>
+
+    <section class="panel">
+        <div class="panel__top">
+            <h2 class="panel__title">Текущие данные</h2>
+            <button class="button" id="refreshBtn" type="button">Обновить</button>
+        </div>
+
+        <!-- сообщение о загрузке или ошибке -->
+        <p class="status" id="status">Загружаю данные...</p>
+
+        <div class="cards" id="cards">
+            <div class="card">
+                <p class="card__label">Широта</p>
+                <p class="card__value" id="lat">—</p>
+            </div>
+
+            <div class="card">
+                <p class="card__label">Долгота</p>
+                <p class="card__value" id="lon">—</p>
+            </div>
+
+            <div class="card">
+                <p class="card__label">Высота, км</p>
+                <p class="card__value" id="alt">—</p>
+            </div>
+
+            <div class="card">
+                <p class="card__label">Скорость, км/ч</p>
+                <p class="card__value" id="speed">—</p>
+            </div>
+
+            <div class="card">
+                <p class="card__label">Освещённость</p>
+                <p class="card__value" id="visibility">—</p>
+            </div>
+
+            <div class="card">
+                <p class="card__label">До Омска, км</p>
+                <p class="card__value" id="distance">—</p>
+            </div>
+        </div>
+
+        <p class="panel__foot">
+            Время запроса: <span id="updated">—</span>
+        </p>
+    </section>
+
+    <section class="info">
+        <h2 class="info__title">Немного про станцию</h2>
+        <ul class="info__list">
+            <li>МКС летит на высоте примерно 400 км со скоростью около 28 000 км/ч;</li>
+            <li>один виток вокруг Земли занимает около 90 минут;</li>
+            <li>станцию видно с Земли как яркую движущуюся точку — иногда ярче Венеры;</li>
+            <li>данные о положении берутся из открытого проекта Where the ISS at.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>Лабораторная работа №4 — асинхронный JS и fetch. ОмГТУ, 2026.</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
